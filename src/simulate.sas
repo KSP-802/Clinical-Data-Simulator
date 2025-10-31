@@ -1,0 +1,11 @@
+data work.dm;
+    do i=1 to 50;
+        USUBJID=cats('SUBJ', put(i,z3.));
+        AGE=18+floor(ranuni(0)*68);
+        SEX=ifc(ranuni(0)<0.5,'M','F');
+        COUNTRY=choose(floor(ranuni(0)*4)+1,'USA','CAN','DEU','UK');
+        output;
+    end;
+    drop i;
+run;
+proc export data=work.dm outfile="outputs/dm_sas.csv" dbms=csv replace; run;
